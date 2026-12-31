@@ -24,6 +24,26 @@ def add():
     con.close()
     return redirect(url_for("home"))
 
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit(id):
+    if request.method == "POST":
+        company = request.form["company"]
+        role = request.form["role"]
+        status = request.form["status"]
+        con = sqlite3.connect("jobs.db")
+        cur = con.cursor()
+        cur.execute("UPDATE applications SET company = ?, role = ?, status = ? WHERE id = ?", (company, role, status, id))
+        con.commit()
+        con.close()
+        return redirect(url_for("home"))
+    con = sqlite3.connect("jobs.db")
+    con.row_factory = sqlite3.Row
+    cur = con.cursor()
+    cur.execute("SELECT * FROM applications WHERE id = ?", (id,))
+    application = cur.fetchone()
+    con.close()
+    return render_template("edit.html", application=application)
+
 @app.route("/delete/<int:id>", methods=["POST"])
 def delete(id):
     con = sqlite3.connect("jobs.db")

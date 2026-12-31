@@ -1,0 +1,12 @@
+<form method="post">
+    <input name="company" placeholder="Company" value="{{ application.company }}" required>
+    <input name="role" placeholder="Role" value="{{ application.role or '' }}">
+    <select name="status">
+        <option {% if application.status == "Saved" %}selected{% endif %}>Saved</option>
+        <option {% if application.status == "Applied" %}selected{% endif %}>Applied</option>
+        <option {% if application.status == "Interview" %}selected{% endif %}>Interview</option>
+        <option {% if application.status == "Offer" %}selected{% endif %}>Offer</option>
+        <option {% if application.status == "Rejected" %}selected{% endif %}>Rejected</option>
+    </select>
+    <button type="submit">Save</button>
+</form>

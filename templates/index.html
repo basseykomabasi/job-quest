@@ -1,7 +1,12 @@
 <h1>Applications</h1>
 <ul>
     {% for application in applications %}
-        <li>{{ application.company }} -> {{ application.status }}</li>
+        <li>
+            {{ application.company }} -> {{ application.status }}
+            <form action="/delete/{{ application.id }}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
     {% endfor %}
 </ul>
 

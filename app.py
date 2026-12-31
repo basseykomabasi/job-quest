@@ -24,5 +24,14 @@ def add():
     con.close()
     return redirect(url_for("home"))
 
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete(id):
+    con = sqlite3.connect("jobs.db")
+    cur = con.cursor()
+    cur.execute("DELETE FROM applications WHERE id = ?", (id,))
+    con.commit()
+    con.close()
+    return redirect(url_for("home"))
+
 if __name__ == "__main__":
     app.run(debug=True)

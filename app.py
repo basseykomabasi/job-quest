@@ -62,5 +62,14 @@ def delete(id):
     con.close()
     return redirect(url_for("home"))
 
+@app.route("/done/<int:id>", methods=["POST"])
+def done(id):
+    con = sqlite3.connect("jobs.db")
+    cur = con.cursor()
+    cur.execute("UPDATE applications SET follow_up = ? WHERE id = ?", ('', id,))
+    con.commit()
+    con.close()
+    return redirect(url_for("home"))
+
 if __name__ == "__main__":
     app.run(debug=True)

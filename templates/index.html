@@ -4,6 +4,9 @@
         <li>
             {{ application.company }} -> {{ application.status }}
             {{ application.follow_up }}
+            <form action="/done/{{ application.id }}" method="post">
+                <button type="submit">Done</button>
+            </form>
         </li>
     {% else %}
         <li>Nothing to do today!</li>

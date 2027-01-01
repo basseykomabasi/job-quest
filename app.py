@@ -1,5 +1,6 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for
+from datetime import date
 
 app = Flask(__name__)
 
@@ -10,8 +11,15 @@ def home():
     cur = con.cursor()
     cur.execute("SELECT * FROM applications")
     applications = cur.fetchall()
+    today = date.today().isoformat()
+    cur.execute("""
+        SELECT * FROM applications 
+        WHERE follow_up <= ? AND follow_up != '' AND status != 'Rejected'
+        ORDER BY follow_up ASC
+    """, (today,))
+    due = cur.fetchall()
     con.close()
-    return render_template("index.html", applications=applications)
+    return render_template("index.html", applications=applications, due=due)
 
 @app.route("/add", methods=["POST"])
 def add():
@@ -29,10 +37,11 @@ def edit(id):
     if request.method == "POST":
         company = request.form["company"]
         role = request.form["role"]
+        follow_up = request.form["follow_up"]
         status = request.form["status"]
         con = sqlite3.connect("jobs.db")
         cur = con.cursor()
-        cur.execute("UPDATE applications SET company = ?, role = ?, status = ? WHERE id = ?", (company, role, status, id))
+        cur.execute("UPDATE applications SET company = ?, role = ?, status = ?, follow_up = ? WHERE id = ?", (company, role, status, follow_up, id))
         con.commit()
         con.close()
         return redirect(url_for("home"))

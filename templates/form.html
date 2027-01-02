@@ -1,0 +1,61 @@
+<form method="post">
+    <label for="company">Company Name</label>
+    <input id="company" name="company" placeholder="e.g. Company name" value="{{ application.company }}" required>
+    
+    <label for="role">Job Role</label>
+    <input id="role" name="role" placeholder="e.g. Engineering Intern" value="{{ application.role or '' }}">
+    
+    <label for="status">Status</label>
+    <select id="status" name="status">
+        <option {% if application.status == "Saved" %}selected{% endif %}>Saved</option>
+        <option {% if application.status == "Applied" %}selected{% endif %}>Applied</option>
+        <option {% if application.status == "Interview" %}selected{% endif %}>Interview</option>
+        <option {% if application.status == "Offer" %}selected{% endif %}>Offer</option>
+        <option {% if application.status == "Rejected" %}selected{% endif %}>Rejected</option>
+    </select>
+    
+    <label for="date_applied">Date Applied</label>
+    <input id="date_applied" name="date_applied" type="date" value="{{ application.date_applied or '' }}">
+    
+    <label for="follow_up">Follow-Up Date</label>
+    <input id="follow_up" name="follow_up" type="date" value="{{ application.follow_up or '' }}">
+    
+    <label for="link">Job Posting URL</label>
+    <input id="link" name="link" type="url" placeholder="e.g. https://company.com/careers" value="{{ application.link or '' }}">
+    
+    <label for="resume_version">Resume Version</label>
+    <input id="resume_version" name="resume_version" placeholder="e.g. Version 1 or Resume 1" value="{{ application.resume_version or '' }}">
+    
+    <label for="term">Work Term</label>
+    <select id="term" name="term">
+        {% for term in terms %}
+            <option {% if application.term == term %}selected{% endif %}>{{ term }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="duration">Duration</label>
+    <select id="duration" name="duration">
+        {% for duration in ["", "4 months", "8 months", "12 months", "16 months", "Permanent", "Other"] %}
+            <option {% if application.duration == duration %}selected{% endif %}>{{ duration }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="job_type">Job Type</label>
+    <select id="job_type" name="job_type">
+        {% for job_type in ["", "Full-Time", "Part-Time", "Internship / Co-op", "Freelance / Contract", "Temporary / Seasonal", "Apprenticeship", "Volunteering"] %}
+            <option {% if application.job_type == job_type %}selected{% endif %}>{{ job_type }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="location">Location</label>
+    <select id="location" name="location">
+        {% for location in ["", "On-Site", "Remote", "Hybrid"] %}
+            <option {% if application.location == location %}selected{% endif %}>{{ location }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="notes">Notes</label>
+    <input id="notes" name="notes" placeholder="Add a note ..." value="{{ application.notes or '' }}">
+    
+    <button type="submit">Save</button>
+</form>

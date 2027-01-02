@@ -12,10 +12,13 @@ cur.execute("""
         status TEXT, 
         date_applied TEXT, 
         follow_up TEXT, 
-        link TEXT, 
-        notes TEXT, 
+        link TEXT,  
         resume_version TEXT, 
-        term TEXT
+        term TEXT,
+        duration TEXT,
+        job_type TEXT,
+        location TEXT,
+        notes TEXT
     )
 """)
 

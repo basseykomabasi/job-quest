@@ -1,3 +1,5 @@
+<a href="/add">Add application</a>
+
 <h1>To-Do</h1>
 <ul>
     {% for application in due %}
@@ -25,15 +27,3 @@
         </li>
     {% endfor %}
 </ul>
-
-<form action="/add" method="post">
-    <input name="company" placeholder="Company" required>
-    <select name="status">
-        <option>Saved</option>
-        <option>Applied</option>
-        <option>Interview</option>
-        <option>Offer</option>
-        <option>Rejected</option>
-    </select>
-    <button type="submit">Add</button>
-</form>

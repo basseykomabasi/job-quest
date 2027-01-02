@@ -4,6 +4,14 @@ from datetime import date
 
 app = Flask(__name__)
 
+def get_terms():
+    year = date.today().year
+    terms = [""]
+    for y in range(year, year + 3):
+        for season in ["Winter", "Summer", "Fall"]:
+            terms.append(f"{season} {y}")
+    return terms
+
 @app.route("/")
 def home():
     con = sqlite3.connect("jobs.db")
@@ -21,27 +29,56 @@ def home():
     con.close()
     return render_template("index.html", applications=applications, due=due)
 
-@app.route("/add", methods=["POST"])
+@app.route("/add", methods=["GET", "POST"])
 def add():
-    company = request.form["company"]
-    status = request.form["status"]
-    con = sqlite3.connect("jobs.db")
-    cur = con.cursor()
-    cur.execute("INSERT INTO applications(company, status) VALUES (?, ?)", (company, status))
-    con.commit()
-    con.close()
-    return redirect(url_for("home"))
+    if request.method == "POST":
+        company = request.form["company"]
+        status = request.form["status"]
+        role = request.form["role"]
+        date_applied = request.form["date_applied"]
+        follow_up = request.form["follow_up"]
+        link = request.form["link"]
+        resume_version = request.form["resume_version"]
+        term = request.form["term"]
+        duration = request.form["duration"]
+        job_type = request.form["job_type"]
+        location = request.form["location"]
+        notes = request.form["notes"]
+        con = sqlite3.connect("jobs.db")
+        cur = con.cursor()
+        cur.execute("""
+            INSERT INTO applications(
+                company, role, status, date_applied, follow_up, link, resume_version, term, duration, job_type, location, notes
+            ) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (company, role, status, date_applied, follow_up, link, resume_version, term, duration, job_type, location, notes))
+        con.commit()
+        con.close()
+        return redirect(url_for("home"))
+    return render_template("form.html", application={}, terms=get_terms())
 
 @app.route("/edit/<int:id>", methods=["GET", "POST"])
 def edit(id):
     if request.method == "POST":
         company = request.form["company"]
-        role = request.form["role"]
-        follow_up = request.form["follow_up"]
         status = request.form["status"]
+        role = request.form["role"]
+        date_applied = request.form["date_applied"]
+        follow_up = request.form["follow_up"]
+        link = request.form["link"]
+        resume_version = request.form["resume_version"]
+        term = request.form["term"]
+        duration = request.form["duration"]
+        job_type = request.form["job_type"]
+        location = request.form["location"]
+        notes = request.form["notes"]
         con = sqlite3.connect("jobs.db")
         cur = con.cursor()
-        cur.execute("UPDATE applications SET company = ?, role = ?, status = ?, follow_up = ? WHERE id = ?", (company, role, status, follow_up, id))
+        cur.execute("""
+            UPDATE applications 
+            SET company = ?, role = ?, status = ?, date_applied = ?, follow_up = ?, link = ?, resume_version = ?, term = ?, duration = ?, job_type = ?, location = ?, notes = ?  
+            WHERE id = ?
+        """, (company, role, status, date_applied, follow_up, link, resume_version, term, duration, job_type, location, notes, id))
         con.commit()
         con.close()
         return redirect(url_for("home"))
@@ -51,7 +88,7 @@ def edit(id):
     cur.execute("SELECT * FROM applications WHERE id = ?", (id,))
     application = cur.fetchone()
     con.close()
-    return render_template("edit.html", application=application)
+    return render_template("form.html", application=application, terms=get_terms())
 
 @app.route("/delete/<int:id>", methods=["POST"])
 def delete(id):
